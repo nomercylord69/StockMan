@@ -1,0 +1,58 @@
+name: StockMan CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: stockman_test
+          POSTGRES_USER: stockman
+          POSTGRES_PASSWORD: stockman_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U stockman -d stockman_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DB_URL: jdbc:postgresql://localhost:5432/stockman_test
+      TEST_DB_USERNAME: stockman
+      TEST_DB_PASSWORD: stockman_test_password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify backend
+        working-directory: backend
+        run: mvn -B verify
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build

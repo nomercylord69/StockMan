@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/stockman_test}
+    username: ${TEST_DB_USERNAME:stockman}
+    password: ${TEST_DB_PASSWORD:stockman_dev_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+stockman:
+  jwt:
+    secret: test-only-secret-key-not-for-production-000000000000000000
+    expiration-minutes: 10
+  cors:
+    allowed-origins: http://localhost:5173

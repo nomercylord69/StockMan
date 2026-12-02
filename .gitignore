@@ -1,0 +1,10 @@
+.env
+.env.*.local
+!.env.example
+**/target/
+**/node_modules/
+**/dist/
+.idea/
+.vscode/
+*.iml
+.DS_Store

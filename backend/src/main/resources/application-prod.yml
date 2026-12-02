@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    validate-on-migrate: true
+management:
+  endpoint:
+    health:
+      show-details: never
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
