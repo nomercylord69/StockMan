@@ -167,3 +167,5 @@ The bundle includes ProductService, InventoryService and OrderService unit tests
 
 Product name: **StockMan**  
 Tagline: **Clear stock. Confident decisions.**
+
+## CI workflow practice
